@@ -1,6 +1,6 @@
-﻿var q = new BoundedQueue<int>([1, 2, 3, 4, 5, 6, 7, 8]);
+﻿var q = new BoundedQueue<int>([1, 2, 3, 4, 5, 6, 7, 8], BoundedQueueOverflowAction.RemoveFirstElement);
 
-Console.WriteLine("new BoundedQueue<int>([1, 2, ..., 8])\n");
+Console.WriteLine("new BoundedQueue<int>([1, 2, ..., 8], BoundedQueueOverflowAction.RemoveFirstElement)\n");
 Console.WriteLine("== Console.WriteLine(q) ==");
 Console.WriteLine(q);
 

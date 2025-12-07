@@ -1,6 +1,11 @@
 using System.Collections.Generic;
 using System.Collections;
 
+enum BoundedQueueOverflowAction {
+	RemoveFirstElement,
+	ThrowException
+}
+
 class BoundedQueueNode<T> {
 	public BoundedQueueNode<T>? Previous;
 	public BoundedQueueNode<T>? Next;
@@ -16,20 +21,30 @@ class BoundedQueue<T> : ICollection<T> {
 	public int Capacity { get; }
 	public int Count { get; private set; }
 	public bool IsReadOnly { get => false; }
+	BoundedQueueOverflowAction overflowAction;
 
-	public BoundedQueue(int capacity) {
+	public BoundedQueue(int capacity, BoundedQueueOverflowAction overflowAction) {
 		Capacity = capacity;
+		this.overflowAction = overflowAction;
 	}
 
-	public BoundedQueue(T[] arr) {
+	public BoundedQueue(T[] arr, BoundedQueueOverflowAction overflowAction) {
 		Capacity = arr.Length;
 		for(int i = 0; i < arr.Length; i++)
 			Add(arr[i]);
+		this.overflowAction = overflowAction;
 	}
 
 	public void Add(T value) {
-		if(Count == Capacity)
-			throw new InvalidOperationException("limit exceeded");
+		if(Count == Capacity) {
+			switch(overflowAction) {
+			case BoundedQueueOverflowAction.RemoveFirstElement:
+				_ = Get();
+				break;
+			case BoundedQueueOverflowAction.ThrowException:
+				throw new InvalidOperationException("queue overflow");
+			}
+		}
 		var node = new BoundedQueueNode<T>(value);
 		if(tail != null) {
 			tail.Next = node;
