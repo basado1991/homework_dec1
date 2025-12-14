@@ -16,3 +16,13 @@ for(int i = 0; i < 3; i++) {
 	q.Add(i + 10);
 	Console.WriteLine($"q: {q}");
 }
+
+Console.WriteLine();
+for(int i = 0; i < 3; i++) {
+	Console.WriteLine($"q.Add({i - 10})");
+	q.Add(i - 10);
+	Console.WriteLine($"q: {q}");
+}
+
+Console.WriteLine("\nnew BoundedQueue<int>(0, BoundedQueueOverflowAction.ThrowException).Add(7)");
+new BoundedQueue<int>(0, BoundedQueueOverflowAction.ThrowException).Add(7);
